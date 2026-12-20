@@ -72,9 +72,10 @@ public class EasyVillagerTradeCommand {
 
         modBase.getTradeRequestInputHandler().addAllLevelTradeRequests(enchantmentReference, maxPrice,
                 modBase.getTradeRequestContainer()::addTradeRequest);
+        String name = getDisplayNameEnchantments(enchantmentReference);
 
         context.getSource().sendFeedback(Component.translatable("evt.command.add.all",
-                "§e" + Enchantment.getFullname(enchantmentReference, 1).getString().split(" ")[0], "§a" + modBase.getTradeRequestInputHandler().mapPrice(maxPrice)));
+                "§e" + name, "§a" + modBase.getTradeRequestInputHandler().mapPrice(maxPrice)));
         return 1;
     }
 
@@ -84,10 +85,7 @@ public class EasyVillagerTradeCommand {
 
         modBase.getTradeRequestContainer().removeTradeRequestByEnchantment(reference);
 
-        boolean multipleLevels = reference.value().getMaxLevel() == 1;
-        String[] parts = Enchantment.getFullname(reference, 1).getString().split(" ");
-        String name = Strings.join((multipleLevels) ? parts : Arrays.copyOf(parts, parts.length - 1), " ");
-
+        String name = getDisplayNameEnchantments(reference);
         context.getSource().sendFeedback(Component.translatable("evt.command.remove", "§e" + StringUtils.capitalize(name)));
         return 1;
     }
@@ -127,6 +125,12 @@ public class EasyVillagerTradeCommand {
         context.getSource().sendFeedback(Component.translatable("evt.command.execute"));
         modBase.handleInteractionWithVillager();
         return 1;
+    }
+
+    private String getDisplayNameEnchantments(Holder.Reference<Enchantment> reference) {
+        boolean multipleLevels = reference.value().getMaxLevel() == 1;
+        String[] parts = Enchantment.getFullname(reference, 1).getString().split(" ");
+        return Strings.join((multipleLevels) ? parts : Arrays.copyOf(parts, parts.length - 1), " ");
     }
 
 }
