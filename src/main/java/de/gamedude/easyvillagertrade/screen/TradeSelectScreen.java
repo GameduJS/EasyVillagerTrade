@@ -15,8 +15,8 @@ import net.minecraft.core.Holder;
 import net.minecraft.network.chat.Component;
 import net.minecraft.util.ARGB;
 import net.minecraft.world.item.enchantment.Enchantment;
+import org.jspecify.annotations.NonNull;
 
-import java.awt.*;
 import java.util.Arrays;
 
 public class TradeSelectScreen extends Screen {
@@ -144,9 +144,9 @@ public class TradeSelectScreen extends Screen {
 
 
     @Override
-    public void extractRenderState(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float a) {
-        this.extractBackground(graphics, mouseX, mouseY, a);
-        super.extractRenderState(graphics, mouseX, mouseY, a);
+    public void extractRenderState(@NonNull GuiGraphicsExtractor graphics) {
+        this.extractBackground(graphics);
+        super.extractRenderState(graphics);
         int px = (int) (this.width / 50f);
         int x = this.width - px - widgetWidth;
         graphics.text(this.font, "Enchantment", x + 10, px + 6, COLOR_TEXT, false);
@@ -155,7 +155,7 @@ public class TradeSelectScreen extends Screen {
     }
 
     @Override
-    public void extractBackground(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float a) {
+    public void extractBackground(GuiGraphicsExtractor graphics) {
         int px = (int) (this.width / 50f);
         int x = this.width - px - widgetWidth;
         graphics.fill(x, px, this.width - px, this.height - px, COLOR_BG);

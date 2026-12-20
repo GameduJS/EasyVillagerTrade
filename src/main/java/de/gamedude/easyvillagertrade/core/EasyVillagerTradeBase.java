@@ -7,9 +7,7 @@ import de.gamedude.easyvillagertrade.utils.TradingState;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.player.LocalPlayer;
 import net.minecraft.client.resources.sounds.SimpleSoundInstance;
-import net.minecraft.core.BlockPos;
-import net.minecraft.core.Direction;
-import net.minecraft.core.Holder;
+import net.minecraft.core.*;
 import net.minecraft.core.component.DataComponents;
 import net.minecraft.network.chat.Component;
 import net.minecraft.network.protocol.game.ServerboundPunchPacket;
@@ -165,7 +163,7 @@ public class EasyVillagerTradeBase {
 
         if (tradeRequestContainer.matchesAny(offer)) {
             minecraftClient.player.sendSystemMessage(Component.translatable("evt.logic.trade_found", "§e" + offer.getNameEnchantment().getString(), "§a" + offer.maxPrice()));
-            minecraftClient.getSoundManager().play(SimpleSoundInstance.forUI(SoundEvents.AMETHYST_CLUSTER_BREAK, 1f));
+            minecraftClient.getSoundManager().play(SimpleSoundInstance.forUI(SoundEvents.AMETHYST_BLOCK.breakSound().get()));
 
             tradeRequestContainer.removeTradeRequestByEnchantment(offer.enchantmentHolder());
             tradeInterface.setTradeSlotID(tradeOffers.indexOf(bookOffer));

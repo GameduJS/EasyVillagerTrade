@@ -6,10 +6,10 @@ import de.gamedude.easyvillagertrade.utils.TradeRequest;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.Font;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
+import net.minecraft.client.gui.GuiPipeline;
 import net.minecraft.client.gui.components.AbstractSelectionList;
 import net.minecraft.client.gui.narration.NarrationElementOutput;
 import net.minecraft.client.input.MouseButtonEvent;
-import net.minecraft.client.renderer.RenderPipelines;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.Identifier;
 import net.minecraft.util.ARGB;
@@ -57,9 +57,9 @@ public class TradeRequestListWidget extends AbstractSelectionList<TradeRequestLi
     }
 
     @Override
-    public void extractWidgetRenderState(@NonNull GuiGraphicsExtractor graphics, int mouseX, int mouseY, float delta) {
+    public void extractWidgetRenderState(@NonNull GuiGraphicsExtractor graphics) {
         renderBorder(graphics);
-        super.extractWidgetRenderState(graphics, mouseX, mouseY, delta);
+        super.extractWidgetRenderState(graphics);
     }
 
     private void renderBorder(GuiGraphicsExtractor graphics) {
@@ -127,7 +127,7 @@ public class TradeRequestListWidget extends AbstractSelectionList<TradeRequestLi
         }
 
         @Override
-        public void extractContent(GuiGraphicsExtractor graphics, int mouseX, int mouseY, boolean hovered, float delta) {
+        public void extractContent(GuiGraphicsExtractor graphics, boolean hovered) {
             int x = getX();
             int y = getY();
             int right = x + getWidth();
@@ -137,9 +137,9 @@ public class TradeRequestListWidget extends AbstractSelectionList<TradeRequestLi
             graphics.fill(x + 2, bottom - 1, right - 2, bottom, COLOR_SEPARATOR);
 
             int iconX = x + ICON_PADDING;
-            graphics.blit(RenderPipelines.GUI_TEXTURED, ENCHANTED_BOOK_TEXTURE,
+            graphics.blit(GuiPipeline.TEXTURED, ENCHANTED_BOOK_TEXTURE,
                     iconX, y + 2, 0, 0, ICON_SIZE, ICON_SIZE, ICON_SIZE, ICON_SIZE);
-            graphics.blit(RenderPipelines.GUI_TEXTURED, EMERALD_TEXTURE,
+            graphics.blit(GuiPipeline.TEXTURED, EMERALD_TEXTURE,
                     iconX, y + 2 + ICON_SIZE + 2, 0, 0, ICON_SIZE, ICON_SIZE, ICON_SIZE, ICON_SIZE);
 
             int textX = iconX + ICON_SIZE + ICON_PADDING;

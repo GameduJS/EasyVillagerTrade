@@ -37,12 +37,12 @@ public class EasyVillagerTradeCommand {
                 .then(literal("select").then(literal("close").executes(this::executeSelectionClosest)).executes(this::executeSelection))
                 .then(literal("search")
 
-                .then(literal("add").then(argument("maxPrice", IntegerArgumentType.integer(1, 64)).then(argument("enchantment", ResourceArgument.resource(commandCtx, Registries.ENCHANTMENT))
+                .then(literal("add").then(argument("maxPrice", IntegerArgumentType.integer(1, 64)).then(argument("enchantment", ResourceArgument.resource(Registries.ENCHANTMENT))
                                 .executes(context -> executeAddTradeRequest(context, IntegerArgumentType.getInteger(context, "maxPrice"), 1))
                                 .then(argument("level", IntegerArgumentType.integer(1, 5)).executes(context -> executeAddTradeRequest(context, IntegerArgumentType.getInteger(context, "maxPrice"), IntegerArgumentType.getInteger(context, "level"))))
                                 .then(literal("*").executes(context -> executeAddTradeRequestAnyLevel(context, IntegerArgumentType.getInteger(context, "maxPrice")))))))
 
-                .then(literal("remove").then(argument("enchantment", ResourceArgument.resource(commandCtx, Registries.ENCHANTMENT))
+                .then(literal("remove").then(argument("enchantment", ResourceArgument.resource(Registries.ENCHANTMENT))
                                 .executes(this::executeRemoveTradeRequest)))
 
                 .then(literal("list").executes(this::executeListTradeRequest)))
