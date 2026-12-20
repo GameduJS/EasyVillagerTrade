@@ -74,7 +74,7 @@ public class EasyVillagerTradeCommand {
                 modBase.getTradeRequestContainer()::addTradeRequest);
 
         context.getSource().sendFeedback(Component.translatable("evt.command.add.all",
-                "§e" + Enchantment.getFullname(enchantmentReference, 1).getString(), "§a" + modBase.getTradeRequestInputHandler().mapPrice(maxPrice)));
+                "§e" + Enchantment.getFullname(enchantmentReference, 1).getString().split(" ")[0], "§a" + modBase.getTradeRequestInputHandler().mapPrice(maxPrice)));
         return 1;
     }
 
