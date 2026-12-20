@@ -1,6 +1,5 @@
 package de.gamedude.easyvillagertrade;
 
-import com.mojang.brigadier.CommandDispatcher;
 import de.gamedude.easyvillagertrade.commands.EasyVillagerTradeCommand;
 import de.gamedude.easyvillagertrade.config.Config;
 import de.gamedude.easyvillagertrade.core.EasyVillagerTradeBase;
@@ -16,10 +15,7 @@ import net.fabricmc.fabric.api.event.player.UseBlockCallback;
 import net.fabricmc.fabric.api.event.player.UseEntityCallback;
 import net.minecraft.client.KeyMapping;
 import net.minecraft.client.Minecraft;
-import net.minecraft.commands.CommandSourceStack;
-import net.minecraft.commands.Commands;
 import net.minecraft.core.BlockPos;
-import net.minecraft.data.registries.VanillaRegistries;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.Identifier;
 import net.minecraft.world.InteractionHand;
@@ -42,7 +38,6 @@ public class EasyVillagerTrade implements ModInitializer {
         ClientCommandRegistrationCallback.EVENT.register((dispatcher, buildContext) -> new EasyVillagerTradeCommand(modBase).register(dispatcher, buildContext));
         registerCallbacks();
 
-        CommandDispatcher<CommandSourceStack> dispatcher = new Commands(Commands.CommandSelection.ALL, Commands.createValidationContext(VanillaRegistries.createWorldLookup())).getDispatcher();
         KeyMappingHelper.registerKeyMapping(keyBinding);
     }
 
